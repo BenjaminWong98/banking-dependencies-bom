@@ -1,0 +1,137 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.benjaminwong.portfolio</groupId>
+  <artifactId>banking-dependencies-bom</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <properties>
+    <!-- Core Platform -->
+    <spring.boot.version>4.0.5</spring.boot.version>
+    <spring.cloud.version>2025.1.1</spring.cloud.version>
+
+    <!-- Latest Stable 2026 Observability Stack -->
+    <micrometer-tracing.version>1.6.5</micrometer-tracing.version>
+    <micrometer-context-propagation.version>1.2.1</micrometer-context-propagation.version>
+
+    <!-- Resilience & Auth -->
+    <resilience4j.version>2.4.0</resilience4j.version>
+    <jjwt.version>0.13.0</jjwt.version>
+    <logstash-encoder.version>8.0</logstash-encoder.version>
+
+    <banking.models.version>0.0.1-SNAPSHOT</banking.models.version>
+    <banking.common.version>0.0.1-SNAPSHOT</banking.common.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+
+      <!-- ========================= -->
+      <!-- SPRING PLATFORM BOMs -->
+      <!-- ========================= -->
+
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring.boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring.cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- ========================= -->
+      <!-- INTERNAL PLATFORM MODULES -->
+      <!-- ========================= -->
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>banking-models</artifactId>
+        <version>${banking.models.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>common-core</artifactId>
+        <version>${banking.common.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>common-web</artifactId>
+        <version>${banking.common.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>common-observability</artifactId>
+        <version>${banking.common.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>common-bootstrap</artifactId>
+        <version>${banking.common.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>common-resilience</artifactId>
+        <version>${banking.common.version}</version>
+      </dependency>
+
+      <!-- ========================= -->
+      <!-- SELECTED THIRD-PARTY LIBS -->
+      <!-- ========================= -->
+
+      <!-- JJWT BOM -->
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-bom</artifactId>
+        <version>${jjwt.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Resilience4j -->
+      <dependency>
+        <groupId>io.github.resilience4j</groupId>
+        <artifactId>resilience4j-bom</artifactId>
+        <version>${resilience4j.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Latest Tracing & Context Propagation -->
+      <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-tracing-bom</artifactId>
+        <version>${micrometer-tracing.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>context-propagation</artifactId>
+        <version>${micrometer-context-propagation.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>net.logstash.logback</groupId>
+        <artifactId>logstash-logback-encoder</artifactId>
+        <version>${logstash-encoder.version}</version>
+      </dependency>
+
+    </dependencies>
+  </dependencyManagement>
+
+</project>
