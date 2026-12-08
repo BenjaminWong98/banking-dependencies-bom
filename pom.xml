@@ -72,6 +72,12 @@
 
       <dependency>
         <groupId>com.benjaminwong.portfolio</groupId>
+        <artifactId>common-logging</artifactId>
+        <version>${banking.common.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.benjaminwong.portfolio</groupId>
         <artifactId>common-observability</artifactId>
         <version>${banking.common.version}</version>
       </dependency>
