@@ -11,6 +11,7 @@
     <!-- Core Platform -->
     <spring.boot.version>4.0.5</spring.boot.version>
     <spring.cloud.version>2025.1.1</spring.cloud.version>
+    <spring.cloud.kubernetes.version>5.0.1</spring.cloud.kubernetes.version>
 
     <!-- Latest Stable 2026 Observability Stack -->
     <micrometer-tracing.version>1.6.5</micrometer-tracing.version>
@@ -114,6 +115,27 @@
         <version>${resilience4j.version}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+
+      <!-- Spring Cloud Kubernetes & Config -->
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-kubernetes-dependencies</artifactId>
+        <version>${spring.cloud.kubernetes.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Explicit version management for Spring Cloud Kubernetes starters -->
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-kubernetes-client</artifactId>
+        <version>${spring.cloud.kubernetes.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-kubernetes-config</artifactId>
+        <version>${spring.cloud.kubernetes.version}</version>
       </dependency>
 
       <!-- Latest Tracing & Context Propagation -->
