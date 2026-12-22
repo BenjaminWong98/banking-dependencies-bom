@@ -160,5 +160,5 @@ jobs:
       - name: Generate Build Attestation
         uses: actions/attest-build-provenance@v1
         with:
-          subject-path: target/*.pom
+          subject-path: pom.xml
           subject-name: maven.pkg.github.com/BenjaminWong98/banking-dependencies-bom
