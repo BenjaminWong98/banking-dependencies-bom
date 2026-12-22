@@ -89,7 +89,6 @@ jobs:
         run: |
           mvn -B org.owasp:dependency-check-maven:check \
             -DfailBuildOnCVSS=7 \
-            -DsuppressionFiles=.github/dependency-check-suppressions.xml \
             -DnvdApiUrl="https://services.nvd.nist.gov/rest/json/cves/2.0" \
             -DnvdApiKey="${{ secrets.NVD_API_KEY }}" \
             -DautoUpdate=true \
